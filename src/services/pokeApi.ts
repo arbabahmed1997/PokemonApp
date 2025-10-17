@@ -1,7 +1,6 @@
 import {createApi, fetchBaseQuery} from '@reduxjs/toolkit/query/react';
 import {PokemonListResponse, Pokemon} from '@src/types/pokemon';
 
-// read BASE_URL from env or default
 const BASE_URL = process.env.BASE_URL || 'https://pokeapi.co/api/v2/';
 
 export const pokeApi = createApi({

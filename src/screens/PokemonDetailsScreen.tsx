@@ -16,8 +16,7 @@ import {capitalize} from '../utils/format';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Details'>;
 
-export default function PokemonDetailsScreen({route}: Props) {
-  // Extract ID or name from URL
+const PokemonDetailsScreen = ({route}: Props) => {
   const {url, name} = route.params;
   const match = url.match(/\/pokemon\/(\d+)\//);
   const idOrName = match ? match[1] : name;
@@ -41,25 +40,55 @@ export default function PokemonDetailsScreen({route}: Props) {
     );
   }
 
+  const heightInCm = (data.height * 10).toFixed(1); // 1 decimeter = 10 cm
+  const weightInKg = (data.weight / 10).toFixed(1); // 1 hectogram = 0.1 kg
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Image
-        source={{uri: data.sprites.front_default || undefined}}
+        source={{
+          uri:
+            data.sprites.other?.home?.front_default ??
+            data.sprites.front_default ??
+            undefined,
+        }}
         style={styles.image}
       />
-      <Text style={styles.name}>{capitalize(data.name)}</Text>
-      <Text>Id: {data.id}</Text>
-      <Text>Height: {data.height}</Text>
-      <Text>Weight: {data.weight}</Text>
-      <View style={styles.types}>
-        <Text style={{fontWeight: '700'}}>Types</Text>
-        {data.types.map(t => (
-          <Text key={t.slot}>{t.type.name}</Text>
-        ))}
+      <Text style={styles.title}>{capitalize(data.name)}</Text>
+
+      <View style={styles.infoContainer}>
+        <Row label="Name" value={capitalize(data.name)} />
+        <Row label="Height" value={`${heightInCm} cm`} />
+        <Row label="Weight" value={`${weightInKg} kg`} />
+        <Row
+          label="Types"
+          value={data.types.map(t => capitalize(t.type.name)).join(', ')}
+          hideDivider
+        />
       </View>
     </ScrollView>
   );
-}
+};
+
+export default PokemonDetailsScreen;
+
+const Row = ({
+  label,
+  value,
+  hideDivider = false,
+}: {
+  label: string;
+  value: string;
+  hideDivider?: boolean;
+}) => (
+  <View style={styles.rowContainer}>
+    <View style={styles.row}>
+      <Text style={styles.key}>{label}</Text>
+      <Text style={styles.value}>{value}</Text>
+    </View>
+    {!hideDivider && <View style={styles.divider} />}
+  </View>
+);
 
 const styles = StyleSheet.create({
   container: {flex: 1, backgroundColor: colors.background},
@@ -70,10 +99,41 @@ const styles = StyleSheet.create({
     height: dims.bigImage,
     marginBottom: dims.spacingSmall,
   },
-  name: {
+  title: {
     fontSize: dims.fontXLarge,
     fontWeight: '700',
     marginBottom: dims.spacingSmall,
+    color: colors.text,
   },
-  types: {marginTop: dims.spacingSmall, alignItems: 'center'},
+  infoContainer: {
+    width: '100%',
+    backgroundColor: colors.card,
+    borderRadius: dims.borderRadius,
+    paddingHorizontal: dims.padding,
+    paddingVertical: dims.spacingSmall,
+    shadowColor: '#000',
+    shadowOpacity: 0.05,
+    shadowOffset: {width: 0, height: 1},
+    shadowRadius: 2,
+    elevation: 2,
+  },
+  rowContainer: {width: '100%'},
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: dims.spacingSmall,
+  },
+  key: {
+    fontWeight: '700',
+    fontSize: dims.fontLarge,
+    color: colors.text,
+  },
+  value: {
+    fontSize: dims.fontLarge,
+    color: colors.muted,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: '#E5E7EB',
+  },
 });

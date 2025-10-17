@@ -25,7 +25,6 @@ export default function PokemonCard({item, onPress}: Props) {
       </View>
       <View style={styles.info}>
         <Text style={styles.name}>{capitalize(item.name)}</Text>
-        <Text style={styles.url}>{item.url}</Text>
       </View>
     </TouchableOpacity>
   );

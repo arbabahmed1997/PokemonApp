@@ -1,6 +1,6 @@
-# Pokémon App
+# Pokemon App
 
-This project fetches Pokémon data from the PokeAPI, persists the list, and shows details for each Pokémon. Built with React Native, Redux Toolkit and RTK Query.
+This project fetches Pokemon data from the PokeAPI, persists the list, and shows details for each Pokemon. Built with React Native, Redux Toolkit and RTK Query.
 
 ## Requirements
 
@@ -11,19 +11,19 @@ This project fetches Pokémon data from the PokeAPI, persists the list, and show
 ## Install
 
 1. Clone repository
+   git clone <repo-url>
+   cd PokemonApp
+
 2. Install dependencies:
    npm install
 
-3. Install native pods (iOS):
-   cd ios && pod install
-
-The app reads `process.env.BASE_URL` and uses `https://pokeapi.co/api/v2/` as default.
-
-Then open your emulator and run:
-
-npm run android
+3. Run the app:
+   npm run android
 
 ## Tests & Coverage
 
 Run unit tests:
+npm test
+
+Run tests with coverage:
 npm run test:coverage
